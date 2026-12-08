@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "ALTER TABLE user_confirmation_emails DROP COLUMN recipient_email;",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "b24c12e1d8155fedcc52780966499126c0db39511405172e53fce9fb0f2fcdd9"
+}

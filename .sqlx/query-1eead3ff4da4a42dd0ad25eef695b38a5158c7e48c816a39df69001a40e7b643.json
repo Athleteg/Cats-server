@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH u AS (\n            INSERT INTO users (email, username, status, created_at)\n            VALUES ('queued_only@gmail.com', 'Queued User', 'pending_confirmation', now() - interval '8 days')\n            RETURNING id, email\n        )\n        INSERT INTO user_confirmation_emails (user_id, recipient_email, status)\n        SELECT id, email, 'pending' FROM u\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "1eead3ff4da4a42dd0ad25eef695b38a5158c7e48c816a39df69001a40e7b643"
+}

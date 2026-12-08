@@ -1,0 +1,9 @@
+# Build output
+/target
+
+# Local secrets and settings. Copy the matching *.example file and fill it in.
+.env
+*.env
+
+# macOS
+.DS_Store

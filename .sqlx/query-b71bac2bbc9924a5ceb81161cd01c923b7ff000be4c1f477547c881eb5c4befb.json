@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE admin_users\n        SET session_epoch = CASE\n            WHEN session_epoch = 2147483647 THEN 1\n            ELSE session_epoch + 1\n        END\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b71bac2bbc9924a5ceb81161cd01c923b7ff000be4c1f477547c881eb5c4befb"
+}

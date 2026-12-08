@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE admin_announcements\n        SET\n            title = $4,\n            text_content = $5,\n            html_content = $6,\n            ver = ver + 1\n        WHERE id = $1\n            AND created_by_admin_id = $2\n            AND ver = $3\n            AND ver < $7\n            AND published_at IS NULL\n        RETURNING ver\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "ver",
+        "type_info": "Int2"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2",
+        "Text",
+        "Text",
+        "Text",
+        "Int2"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d2522c3b698b3ae3e8cb95c85b2ac323c073a13ec50fff11df99f828ef83cb7a"
+}

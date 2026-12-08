@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE user_confirmation_emails\n        SET finished_at = now() - interval '91 days'\n        WHERE id = (SELECT min(id) FROM user_confirmation_emails)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "f8e1b142dcaa9bcb92d43335dfeba6935c01eb8c7bd6a454ef59ec3a154c2e33"
+}

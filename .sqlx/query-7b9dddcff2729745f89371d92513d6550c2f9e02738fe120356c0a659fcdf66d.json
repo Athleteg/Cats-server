@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE user_confirmation_emails SET available_at = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "7b9dddcff2729745f89371d92513d6550c2f9e02738fe120356c0a659fcdf66d"
+}

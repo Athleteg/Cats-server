@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH doomed AS (\n                SELECT id\n                FROM admin_announcement_deliveries\n                WHERE status IN ('sent', 'skipped', 'dead')\n                    AND finished_at < now() - make_interval(secs => $1)\n                ORDER BY finished_at, id\n                LIMIT $2\n                FOR UPDATE SKIP LOCKED\n            )\n            DELETE FROM admin_announcement_deliveries AS delivery\n            USING doomed\n            WHERE delivery.id = doomed.id\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Float8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6c6fa546f9db8b87f322929dce34f12aafc9eb33a7757efa7c810009b9431f8b"
+}

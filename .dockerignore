@@ -1,0 +1,12 @@
+/.git
+/.github
+/configs
+/scripts
+/target
+/tests
+*.env
+.gitignore
+Dockerfile
+
+# NOTE: /migrations must NOT be ignored: the `migrate` stage copies it.
+# NOTE: /.sqlx must NOT be ignored: SQLX_OFFLINE builds need it.

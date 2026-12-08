@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE admin_announcements\n        SET published_at = now()\n        WHERE id = $1\n            AND created_by_admin_id = $2\n            AND ver = $3\n            AND published_at IS NULL\n        RETURNING id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "44f32f88ec34dce1da3cb8403c20c93d694c3ff4a4d9439fbc6843650729b2d5"
+}

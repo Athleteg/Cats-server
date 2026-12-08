@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET status = 'confirmed' WHERE email = 'conf@gmail.com'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "3c775a80f677d3ff676ea59db509501f4e196cc662b5430351b5d4afec5dd323"
+}

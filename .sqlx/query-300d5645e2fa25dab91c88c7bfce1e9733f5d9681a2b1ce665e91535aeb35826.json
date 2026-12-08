@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE user_confirmation_emails SET created_at = now() - interval '6 minutes'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "300d5645e2fa25dab91c88c7bfce1e9733f5d9681a2b1ce665e91535aeb35826"
+}

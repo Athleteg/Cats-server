@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE admin_announcement_deliveries\n        SET status = 'sent', finished_at = now() - interval '91 days'\n        WHERE id = (SELECT min(id) FROM admin_announcement_deliveries WHERE announcement_id = $1)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3365819fcc5809a05b1084f9a3250ab174abdacf5700d64de474f2bd7c5089a"
+}

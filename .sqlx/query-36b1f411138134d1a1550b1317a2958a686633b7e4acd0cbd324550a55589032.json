@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE admin_announcement_deliveries\n        SET attempt_count = $2\n        WHERE announcement_id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "36b1f411138134d1a1550b1317a2958a686633b7e4acd0cbd324550a55589032"
+}

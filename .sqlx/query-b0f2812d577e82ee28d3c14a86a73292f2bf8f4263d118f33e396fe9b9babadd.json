@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            u.id,\n            u.email::text AS \"email!\"\n        FROM users AS u\n        WHERE u.email = $1::text::citext\n            AND u.status = 'pending_confirmation'\n            AND NOT EXISTS (\n                SELECT 1\n                FROM user_confirmation_emails AS e\n                WHERE e.user_id = u.id\n                    AND (\n                        e.status IN ('pending', 'processing')\n                        OR e.created_at > now() - make_interval(secs => $2)\n                    )\n            )\n        FOR NO KEY UPDATE OF u SKIP LOCKED\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "email!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "b0f2812d577e82ee28d3c14a86a73292f2bf8f4263d118f33e396fe9b9babadd"
+}

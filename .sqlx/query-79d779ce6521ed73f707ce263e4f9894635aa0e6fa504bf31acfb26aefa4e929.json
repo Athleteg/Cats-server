@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        DELETE FROM admin_announcements\n        WHERE id = $1\n            AND created_by_admin_id = $2\n            AND ver = $3\n            AND published_at IS NULL\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "79d779ce6521ed73f707ce263e4f9894635aa0e6fa504bf31acfb26aefa4e929"
+}

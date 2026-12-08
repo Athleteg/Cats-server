@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM users WHERE email = 'del@gmail.com'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "4a5ceb1e728c9e6f9356be9d93f66633fb645d33fc20ea3eb13051dc03e04588"
+}

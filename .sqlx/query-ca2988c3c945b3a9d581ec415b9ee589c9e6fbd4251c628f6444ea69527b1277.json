@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO user_confirmation_emails (user_id, recipient_email)\n        VALUES ($1, $2)\n        ON CONFLICT (user_id)\n        WHERE user_id IS NOT NULL \n            AND status IN ('pending', 'processing')\n        DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ca2988c3c945b3a9d581ec415b9ee589c9e6fbd4251c628f6444ea69527b1277"
+}

@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT status, attempt_count, recipient_email, recipient_user_id, last_error\n        FROM admin_announcement_deliveries\n        WHERE announcement_id = $1\n        ORDER BY id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "attempt_count",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 2,
+        "name": "recipient_email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "recipient_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "last_error",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "eaac709b0ce13cbd46bd3eea639ba6290922659ff34a37632163a0a31c5c1c50"
+}

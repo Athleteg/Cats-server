@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO user_email_verification_tokens (token_hash, user_id, expires_at)\n            SELECT $1, u.id, now() + ($3::int * interval '1 hour')\n            FROM users AS u\n            WHERE u.id = $2\n                AND u.status = 'pending_confirmation'\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d2de733f1b34924c577573f42546c646cee0d9ece4d7efb21a883050bde5e52c"
+}

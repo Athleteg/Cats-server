@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH exhausted AS (\n                SELECT id\n                FROM admin_announcement_deliveries\n                WHERE status = 'pending' AND attempt_count >= $2\n                ORDER BY id\n                LIMIT $1\n                FOR UPDATE SKIP LOCKED\n            )\n            UPDATE admin_announcement_deliveries AS d\n            SET status = 'dead',\n                finished_at = now(),\n                last_error = 'attempts exhausted before claim',\n                updated_at = now()\n            FROM exhausted\n            WHERE d.id = exhausted.id\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ac8e226a83eb6a2abf8e1fa1e5e8d8e1a289e7bd414f9205dfdab2f1e7e2f0a4"
+}

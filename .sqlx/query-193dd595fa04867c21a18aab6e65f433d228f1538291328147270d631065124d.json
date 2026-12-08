@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH candidates AS (\n                SELECT id\n                FROM user_confirmation_emails\n                WHERE status = 'pending'\n                    AND available_at <= now()\n                    AND attempt_count < $1\n                ORDER BY available_at, id\n                FOR UPDATE SKIP LOCKED\n                LIMIT $2\n            )\n            UPDATE user_confirmation_emails AS q\n            SET\n                status = 'processing',\n                attempt_count = q.attempt_count + 1,\n                lease_token = $3,\n                lease_expires_at = now() + make_interval(secs => $4),\n                updated_at = now()\n            FROM candidates\n            WHERE q.id = candidates.id\n            RETURNING\n                q.id,\n                q.attempt_count,\n                q.lease_token AS \"lease_token!\"\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "attempt_count",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 2,
+        "name": "lease_token!",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int2",
+        "Int8",
+        "Uuid",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "193dd595fa04867c21a18aab6e65f433d228f1538291328147270d631065124d"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET created_at = now() - interval '8 days' WHERE email IN ($1, 'testable_user_11@gmail.com', 'testable_user_12@gmail.com')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "citext",
+            "kind": "Simple"
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e6329b046993d6d8768cc05fa42d2cef5380a0f6a764d6cbea1dfb3bf65aed9d"
+}

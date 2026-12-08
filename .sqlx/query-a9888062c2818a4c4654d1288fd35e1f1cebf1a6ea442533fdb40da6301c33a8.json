@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT expires_at > now() AS \"live!\" FROM user_email_verification_tokens",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "live!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a9888062c2818a4c4654d1288fd35e1f1cebf1a6ea442533fdb40da6301c33a8"
+}

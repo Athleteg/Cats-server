@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            (SELECT count(*) FROM admin_idempotency_records)      AS \"idem!\",\n            (SELECT count(*) FROM user_email_verification_tokens) AS \"tokens!\",\n            (SELECT count(*) FROM admin_announcement_deliveries)  AS \"deliveries!\",\n            (SELECT count(*) FROM user_confirmation_emails)       AS \"confirmations!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "idem!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "tokens!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "deliveries!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "confirmations!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "baedb01cf3b78ef130aca7c3865ad80456ec7835d042beeda32345bea48283b0"
+}

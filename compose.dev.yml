@@ -1,0 +1,149 @@
+# To create an admin in Docker:
+# also used for `run ... create_admin` (needs only common.env)
+# docker compose -f compose.dev.yml run --rm -it --entrypoint /app/create_admin backend
+
+name: cats
+
+# Shared blocks:
+x-logging: &logging
+  driver: json-file
+  options:
+    # rotate the log file at 10 MB
+    max-size: "10m"
+    # keep at most 3 files → max ~30 MB per container
+    max-file: "3"
+
+# Shared runtime:
+x-runtime-build: &runtime-build
+  context: .
+  target: runtime
+
+
+services:
+  postgres:
+    image: postgres:18.4-bookworm
+    restart: unless-stopped
+    env_file:
+      - configs/postgres/postgres_local_docker.env
+    # ports:
+    #   - "127.0.0.1:5432:5432" commented it out as this yml file runs migrate in its own network.
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    logging: *logging
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    image: cats-migrate:dev
+    env_file:
+      - configs/docker/migrate.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+    restart: "no"
+    logging: *logging
+  
+  backend:
+    build: *runtime-build
+    image: cats:dev
+    restart: unless-stopped
+    env_file:
+      - configs/docker/common.env
+      - configs/docker/api.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal]
+    security_opt:
+      - no-new-privileges:true
+    # actix waits up to 30s for in-flight requests on SIGTERM; docker default kill is 10s.
+    stop_grace_period: 35s
+    logging: *logging
+
+  announcement_worker:
+    build: *runtime-build
+    image: cats:dev
+    entrypoint: ["/app/announcement_worker"]
+    restart: unless-stopped
+    env_file:
+      - configs/docker/common.env
+      - configs/docker/email.env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal]
+    security_opt:
+      - no-new-privileges:true
+    # Must exceed SHUTDOWN_GRACE (55s) in worker_startup.rs.
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "/app/announcement_worker", "--healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging: *logging
+
+  confirmation_emails_worker:
+    build: *runtime-build
+    image: cats:dev
+    entrypoint: ["/app/confirmation_emails_worker"]
+    restart: unless-stopped
+    env_file:
+      - configs/docker/common.env
+      - configs/docker/email.env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "/app/confirmation_emails_worker", "--healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging: *logging
+
+  maintenance_worker:
+    build: *runtime-build
+    image: cats:dev
+    entrypoint: ["/app/maintenance_worker"]
+    restart: unless-stopped
+    env_file:
+      - configs/docker/common.env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal]
+    security_opt:
+      - no-new-privileges:true
+    # Must exceed SHUTDOWN_GRACE (35s) in maintenance/process.rs.
+    stop_grace_period: 40s
+    healthcheck:
+      test: ["CMD", "/app/maintenance_worker", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging: *logging
+
+volumes:
+  postgres_data:
+
+networks:
+  internal:
+    driver: bridge

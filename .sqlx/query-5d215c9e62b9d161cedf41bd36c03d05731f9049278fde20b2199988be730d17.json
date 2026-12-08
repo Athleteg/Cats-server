@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            UPDATE user_confirmation_emails\n            SET\n                status = 'sent',\n                finished_at = now(),\n                last_error = NULL,\n                lease_token = NULL,\n                lease_expires_at = NULL,\n                updated_at = now()\n            WHERE id = $1\n                AND status = 'processing'\n                AND lease_token = $2\n                AND lease_expires_at > now()\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5d215c9e62b9d161cedf41bd36c03d05731f9049278fde20b2199988be730d17"
+}

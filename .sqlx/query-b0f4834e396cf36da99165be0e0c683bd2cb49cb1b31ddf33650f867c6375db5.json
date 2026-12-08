@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                delivery.recipient_email,\n                announcement.title,\n                announcement.text_content,\n                announcement.html_content,\n                COALESCE(\n                    recipient.status = 'confirmed'\n                    AND recipient.email::text = delivery.recipient_email,\n                    FALSE\n                ) AS \"recipient_is_eligible!\"\n            FROM admin_announcement_deliveries AS delivery\n            JOIN admin_announcements AS announcement\n                ON announcement.id = delivery.announcement_id\n            LEFT JOIN users AS recipient\n                ON recipient.id = delivery.recipient_user_id\n            WHERE delivery.id = $1\n                AND delivery.status = 'processing'\n                AND delivery.lease_token = $2\n                AND delivery.lease_expires_at > now()\n                AND announcement.published_at IS NOT NULL\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "recipient_email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "text_content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "html_content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "recipient_is_eligible!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "b0f4834e396cf36da99165be0e0c683bd2cb49cb1b31ddf33650f867c6375db5"
+}

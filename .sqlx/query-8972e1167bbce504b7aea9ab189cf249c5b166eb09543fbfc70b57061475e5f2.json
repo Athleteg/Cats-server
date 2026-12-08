@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            id,\n            title,\n            text_content,\n            html_content,\n            ver,\n            created_at,\n            updated_at,\n            published_at\n        FROM admin_announcements\n        WHERE id = $1\n            AND (\n                created_by_admin_id = $2\n                OR published_at IS NOT NULL\n            )\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "text_content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "html_content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "ver",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "published_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "8972e1167bbce504b7aea9ab189cf249c5b166eb09543fbfc70b57061475e5f2"
+}

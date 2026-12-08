@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE user_email_verification_tokens AS t\n        SET created_at = now() - interval '8 days', expires_at = now() - interval '7 days'\n        FROM users AS u\n        WHERE u.id = t.user_id AND u.email = 'testable_user_11@gmail.com'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "bb68758fbabc7110f6e5cc8f8221862657da625faed80337b49119f4329c7ef7"
+}

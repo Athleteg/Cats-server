@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                request_hash,\n                response_status_code,\n                response_headers\n                    AS \"response_headers: sqlx::types::Json<Vec<HeaderRow>>\",\n                response_body\n            FROM admin_idempotency_records\n            WHERE admin_id = $1\n                AND operation_key = $2\n                AND idempotency_key = $3\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "request_hash",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 1,
+        "name": "response_status_code",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 2,
+        "name": "response_headers: sqlx::types::Json<Vec<HeaderRow>>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 3,
+        "name": "response_body",
+        "type_info": "Bytea"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c2d86838cf5a0992cb9cf270a5487546a67cd106957724b9b7b9cf0c5485019e"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE user_confirmation_emails\n        SET status = 'processing',\n            attempt_count = 1,\n            lease_token = gen_random_uuid(),\n            lease_expires_at = now() - interval '1 second'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "d6201148636d0fd9a90a2616dbbcebebefb56de23142651d7a80e3a3940a1a0e"
+}

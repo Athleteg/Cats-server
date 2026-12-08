@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE admin_announcement_deliveries SET created_at = now() - interval '365 days' WHERE status = 'pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "bda8c51d5a84183b024777c1120875a259fae086c0cab97a3a533b6ce0d153f2"
+}

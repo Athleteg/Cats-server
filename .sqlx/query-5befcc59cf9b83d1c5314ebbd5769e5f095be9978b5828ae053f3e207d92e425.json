@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE admin_idempotency_records SET created_at = now() - interval '25 hours'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "5befcc59cf9b83d1c5314ebbd5769e5f095be9978b5828ae053f3e207d92e425"
+}

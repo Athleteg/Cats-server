@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            WITH doomed AS (\n                SELECT u.id\n                FROM users AS u\n                WHERE u.status = 'pending_confirmation'\n                    AND u.created_at < now() - make_interval(secs => $1)\n                    AND NOT EXISTS (\n                        SELECT 1 FROM user_email_verification_tokens AS t\n                        WHERE t.user_id = u.id\n                            AND t.expires_at > now()\n                    )\n                    AND NOT EXISTS (\n                        SELECT 1 FROM user_confirmation_emails AS e\n                        WHERE e.user_id = u.id\n                            AND e.status IN ('pending', 'processing')\n                    )\n                ORDER BY u.created_at\n                LIMIT $2\n                FOR UPDATE OF u SKIP LOCKED\n            )\n            DELETE FROM users AS u\n            USING doomed AS d\n            WHERE u.id = d.id\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Float8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f67af2d16eac82519dff88da6c6287fc1a49ef002eb55975f34341c6cf896116"
+}
